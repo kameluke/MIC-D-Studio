@@ -5,7 +5,9 @@
 
 **Live microscopy on Apple silicon with the Olympus MIC-D**
 
-0.6.3 beta · Source preview · [日本語ガイド](docs/guide.ja.md) · [Report compatibility](https://github.com/kameluke/MIC-D-Studio/issues/new/choose)
+**[Mac版をダウンロード / Download for Mac · 0.6.3 beta (ZIP)](https://github.com/kameluke/MIC-D-Studio/releases/download/v0.6.3/MIC-D-Studio-0.6.3.zip)**
+
+[Release notes](https://github.com/kameluke/MIC-D-Studio/releases/tag/v0.6.3) · [日本語ガイド](docs/guide.ja.md) · [Report compatibility](https://github.com/kameluke/MIC-D-Studio/issues/new/choose)
 
 Apple silicon · macOS 26+ · Japanese interface · GPL-2.0-or-later
 </div>
@@ -17,9 +19,11 @@ Connect the Olympus MIC-D over USB to view and record specimens. The app control
 *MIC-Dで撮影した640 × 480の画像を表示した操作画面です。*  
 *Interface preview with a previously captured 640 × 480 MIC-D image.*
 
-## 日本語で始める
+## Installation
 
-1. XcodeのあるMacでソースを展開し、ルートで `sh build.sh` を実行します。アプリは build フォルダに作成されます。
+### 日本語で始める
+
+1. [MIC-D-Studio-0.6.3.zip](https://github.com/kameluke/MIC-D-Studio/releases/download/v0.6.3/MIC-D-Studio-0.6.3.zip) を展開し、`MIC-D-Studio-0.6.3.app` を「アプリケーション」に移します。Xcodeは不要です。GitHubの「Code → Download ZIP」はソースコード用です。
 2. MIC-DをUSB接続します。同じUSB IDの別のカメラは外し、旧版での観察は停止してください。
 3. アプリを開き「観察開始」をクリックします。ピント合わせには320 × 240、細部を撮るには640 × 480が便利です。
 
@@ -27,11 +31,31 @@ Connect the Olympus MIC-D over USB to view and record specimens. The app control
 
 [撮影・スケールバー校正・制限事項](docs/guide.ja.md) · [動作報告・不具合](https://github.com/kameluke/MIC-D-Studio/issues/new/choose)
 
-## First use
+### 初回起動時にブロックされた場合 / First launch
 
-Build from source as described below and connect one MIC-D. Quit any other app using the device. Open the app and click **観察開始**. Stop observation before changing resolution. If the connection drops, reconnect and click **接続確認**.
+開発元を確認できない場合は、入手元とZIPのハッシュを確認してください。信頼できる場合に限り、一度起動を試した後、Appleの案内に沿って「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を使えます。
 
-The local build is ad hoc signed and has no Apple notarization. macOS may block it. Review [Apple’s guidance](https://support.apple.com/102445) or inspect and build the source locally. Keep system protections enabled.
+**ターミナルでの照合** — ダウンロードフォルダにある元のZIPが対象です。次の結果を下のSHA-256と照合します。
+
+```sh
+shasum -a 256 "$HOME/Downloads/MIC-D-Studio-0.6.3.zip"
+```
+
+`da50ff262e1140175b193b01b726984b0f71737a3fada5a8988c93bda0754ff1`
+
+**任意の代替手順** — このリリースのZIPと一致し、配布元を信頼でき、未公証による警告のみの場合に限ります。次のコマンドは対象アプリから隔離属性を削除し、ダウンロード時の保護を回避します。安全性を保証する操作ではありません。破損やマルウェアの警告、ハッシュ不一致、管理者による制限がある場合は実行しないでください。
+
+Only use the optional command below if you trust this release, verified the ZIP above and the only issue is an unidentified developer or missing notarization. It removes the quarantine attribute from this app. Never use it for malware or damage warnings, a checksum mismatch or to override organizational policy.
+
+```sh
+xattr -d com.apple.quarantine "/Applications/MIC-D-Studio-0.6.3.app"
+```
+
+### First use
+
+[Download the app ZIP](https://github.com/kameluke/MIC-D-Studio/releases/download/v0.6.3/MIC-D-Studio-0.6.3.zip), extract it, move the app to Applications and connect one MIC-D. Xcode is only needed to build from source. Quit any other app using the device. Open the app and click **観察開始**. Stop observation before changing resolution. If the connection drops, reconnect and click **接続確認**.
+
+The published beta is ad hoc signed and has no Apple notarization. macOS may block it. Review [Apple’s guidance](https://support.apple.com/102445) or inspect and build the source locally. Keep system protections enabled.
 
 | Control | What it does |
 | --- | --- |
