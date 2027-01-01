@@ -1,4 +1,5 @@
 <div align="center">
+<img src="docs/icon.png" width="112" alt="MIC-D Studio">
 
 # MIC-D Studio
 
@@ -11,7 +12,10 @@ Apple silicon · macOS 26+ · Japanese interface · GPL-2.0-or-later
 
 Connect the Olympus MIC-D over USB to view and record specimens. The app controls the OV511+ directly through IOUSBHost. No separate Olympus driver, virtual machine or runtime is required. This independent project is unaffiliated with Olympus.
 
+![MIC-D Studioの静止画タブと実機で撮影した花模様の拡大像](docs/preview.png)
 
+*MIC-Dで撮影した640 × 480の画像を表示した操作画面です。*  
+*Interface preview with a previously captured 640 × 480 MIC-D image.*
 
 ## 日本語で始める
 
@@ -56,6 +60,6 @@ The build runs a synthetic YUV-to-PNG test without USB hardware. The application
 
 ## License and credits
 
-[GPL-2.0-or-later](LICENSE) · [Notices](NOTICE). USB register and packet handling draws on [Linux gspca ov519.c](https://github.com/torvalds/linux/blob/master/drivers/media/usb/gspca/ov519.c). No proprietary Olympus driver is included.
+[GPL-2.0-or-later](LICENSE) · [Notices](NOTICE). USB register and packet handling draws on [Linux gspca ov519.c](https://github.com/torvalds/linux/blob/master/drivers/media/usb/gspca/ov519.c). No proprietary Olympus driver is included. The app icon was created with generative AI.
 
 If MIC-D Studio helped you reuse a microscope, [share a compatibility report](https://github.com/kameluke/MIC-D-Studio/issues/new/choose) or support development on [Ko-fi](https://ko-fi.com/R5R01LNAG4) or [Buy Me a Coffee](https://www.buymeacoffee.com/takeshikamel).
