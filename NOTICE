@@ -1,0 +1,36 @@
+MIC-D Studio 0.6.3 • 2027-01-01 • kameluke
+SPDX-License-Identifier: GPL-2.0-or-later
+Distributed without warranty. See LICENSE.
+Corresponding source and build script: https://github.com/kameluke/MIC-D-Studio
+Independent project. Olympus and MIC-D belong to their respective owners.
+No Olympus driver files are included.
+
+The macOS USB implementation in Viewer.m uses the OV511+ register and
+packet handling reference from Linux gspca (adapted for user space on macOS).
+https://github.com/torvalds/linux/blob/master/drivers/media/usb/gspca/ov519.c
+Upstream notices follow.
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+/*
+ * OV519 driver
+ *
+ * Copyright (C) 2008-2011 Jean-François Moine <moinejf@free.fr>
+ * Copyright (C) 2009 Hans de Goede <hdegoede@redhat.com>
+ *
+ * This module is adapted from the ov51x-jpeg package, which itself
+ * was adapted from the ov511 driver.
+ *
+ * Original copyright for the ov511 driver is:
+ *
+ * Copyright (c) 1999-2006 Mark W. McClelland
+ * Support for OV519, OV8610 Copyright (c) 2003 Joerg Heckenbach
+ * Many improvements by Bret Wallach <bwallac1@san.rr.com>
+ * Color fixes by Orion Sky Lawlor <olawlor@acm.org> (2/26/2000)
+ * OV7620 fixes by Charl P. Botha <cpbotha@ieee.org>
+ * Changes by Claudio Matsuoka <claudio@conectiva.com>
+ *
+ * ov51x-jpeg original copyright is:
+ *
+ * Copyright (c) 2004-2007 Romain Beauxis <toots@rastageeks.org>
+ * Support for OV7670 sensors was contributed by Sam Skipsey <aoanla@yahoo.com>
+ */
